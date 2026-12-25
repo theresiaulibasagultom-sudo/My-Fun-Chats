@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Fun Whats</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{padding:48px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:32px;margin:0;font-weight:750}
+.add{font-size:28px;color:#168c52}
+.search{margin:10px 16px 18px;background:#eeeef0;padding:11px 14px;border-radius:12px;color:#888}
+.section{padding:8px 18px;color:#777;font-size:13px}
+.contact{display:flex;align-items:center;padding:11px 16px;gap:12px;border-bottom:1px solid #eee;cursor:pointer}
+.avatar{width:51px;height:51px;border-radius:50%;background:#dce9e2;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.info{flex:1;min-width:0}
+.name{font-weight:600;font-size:16px}
+.preview{font-size:13px;color:#888;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{font-size:11px;color:#999;align-self:flex-start}
+nav{position:fixed;bottom:0;width:100%;height:76px;background:#fafafa;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center}
+nav div{text-align:center;font-size:11px;color:#777}
+nav b{display:block;font-size:22px;margin-bottom:4px;font-weight:400}
+nav .active{color:#168c52}
+#chatroom{display:none;padding:20px}
+.back{color:#168c52;border:0;background:white;font-size:17px;padding:8px}
+#messages{height:55vh;overflow:auto}
+.bubble{padding:12px;background:#dcf8c6;border-radius:14px;margin:10px 0 10px auto;width:fit-content;max-width:85%}
+#sendbox{display:flex;gap:8px}
+#sendbox input{flex:1;border:1px solid #ddd;border-radius:20px;padding:12px}
+#sendbox button{border:0;background:#168c52;color:white;border-radius:20px;padding:10px 17px}
+</style>
+</head>
+<body>
+
+<section id="list">
+<header>
+<h1>Chats</h1>
+<span class="add">＋</span>
+</header>
+
+<div class="search">⌕ Search</div>
+<div class="section">FAVORITES</div>
+
+<div id="contacts"></div>
+
+<nav>
+<div><b>◉</b>Updates</div>
+<div><b>☎</b>Calls</div>
+<div><b>♧</b>Communities</div>
+<div class="active"><b>▣</b>Chats</div>
+<div><b>⚙</b>Settings</div>
+</nav>
+</section>
+
+<section id="chatroom">
+<button class="back" onclick="goBack()">‹ Chats</button>
+<h2 id="person">Chat</h2>
+<div id="messages"></div>
+<div id="sendbox">
+<input id="msg" placeholder="Message">
+<button onclick="send()">Send</button>
+</div>
+</section>
+
+<script>
+const people=[
+["Mom","Terima kasih yaa 🩷","👩🏻"],
+["Best Friend","Hahaha iyaaa","🧸"],
+["My Notes","Welcome to My Fun Whats!","📝"],
+["Someone","Good morning!","🌷"],
+["Family","Sampai nanti ya","🏡"]
+];
+
+const contacts=document.getElementById("contacts");
+let current="";
+
+people.forEach(p=>{
+let item=document.createElement("div");
+item.className="contact";
+item.innerHTML=`<div class="avatar">${p[2]}</div>
+<div class="info"><div class="name">${p[0]}</div>
+<div class="preview">${p[1]}</div></div>
+<div class="time">12:30</div>`;
+item.onclick=()=>openChat(p[0]);
+contacts.appendChild(item);
+});
+
+function openChat(name){
+current=name;
+document.getElementById("list").style.display="none";
+document.getElementById("chatroom").style.display="block";
+document.getElementById("person").textContent=name;
+}
+
+function goBack(){
+document.getElementById("chatroom").style.display="none";
+document.getElementById("list").style.display="block";
+}
+
+function send(){
+let input=document.getElementById("msg");
+if(!input.value.trim())return;
+let bubble=document.createElement("div");
+bubble.className="bubble";
+bubble.textContent=input.value;
+document.getElementById("messages").appendChild(bubble);
+input.value="";
+}
+</script>
+</body>
+</html>
